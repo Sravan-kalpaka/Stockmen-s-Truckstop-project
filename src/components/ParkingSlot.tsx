@@ -1,7 +1,9 @@
 import React from 'react';
 import { TruckSlot } from '../types';
 
-const BACKUP_IMAGE = "https://cdn-icons-png.flaticon.com/512/769/769986.png"; 
+import { FALLBACK_TRUCK_IMAGE } from '../constants';
+
+const BACKUP_IMAGE = FALLBACK_TRUCK_IMAGE;
 
 interface Props {
   slot: TruckSlot;

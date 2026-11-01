@@ -28,8 +28,17 @@ input[type="number"] {
   background: #f59e0b; /* Amber-500 hover effect */
 }
 
+/* Scaled-down voucher shown beside the lot form */
+.voucher-side-scale {
+  zoom: 0.55;
+}
+
 /* --- Print Styles --- */
 @media print {
+  .voucher-side-scale {
+    zoom: 1;
+  }
+
   body * {
     visibility: hidden;
   }

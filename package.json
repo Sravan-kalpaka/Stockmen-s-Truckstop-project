@@ -1,7 +1,7 @@
 {
   "name": "stockmens-truckstop-pro",
   "private": true,
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Stockmens Truckstop Parking Manager",
   "author": "Sravankalpaka@gmail.com",
   "type": "commonjs",

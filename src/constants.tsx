@@ -1,25 +1,23 @@
-// src/constants.ts
+// src/constants.tsx
+
+// Truck pictures bundled with the app (src/asset/trucks), so they never depend on the network.
+const truckModules = import.meta.glob('./asset/trucks/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+
+const TRUCK_IMAGES: string[] = Object.keys(truckModules)
+  .sort()
+  .map(path => truckModules[path]);
+
+export const FALLBACK_TRUCK_IMAGE: string = TRUCK_IMAGES[0] || '';
 
 /**
- * Returns a stable, unique truck image URL for a given index.
- * We use 'lock=' to ensure Slot 1 always gets Image 1, Slot 2 gets Image 2, etc.
- * This prevents the images from changing randomly on refresh.
+ * Returns a stable truck image for a given slot index.
+ * Images repeat in order, so the same index always gets the same picture.
  */
 export const getTruckImage = (index: number): string => {
-  // Option A: Use a reliable placeholder service locked to the index
-  // Keywords: truck, semi, freight, transport
-  // Size: 600x400 (good balance for quality vs load speed)
-  const baseUrl = "https://loremflickr.com/600/400/semi,truck,trailer";
-  
-  // We add 'lock' so the image doesn't change on every reload for that specific slot
-  return `${baseUrl}?lock=${index + 100}`;
+  if (TRUCK_IMAGES.length === 0) return '';
+  return TRUCK_IMAGES[((index % TRUCK_IMAGES.length) + TRUCK_IMAGES.length) % TRUCK_IMAGES.length];
 };
-
-// If you have local images in the future, you can switch to this:
-/*
-export const getTruckImage = (index: number): string => {
-  // Requires images named truck-1.jpg, truck-2.jpg in public/trucks/ folder
-  const fileIndex = (index % 10) + 1; // Cycles 1-10
-  return process.env.PUBLIC_URL + `/trucks/truck-${fileIndex}.jpg`;
-};
-*/
